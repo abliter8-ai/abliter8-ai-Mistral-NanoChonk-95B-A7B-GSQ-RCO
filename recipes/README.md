@@ -16,9 +16,9 @@ llama-server -m ./Mistral-NanoChonk-95B-A7B-GSQ-RCO-mix-d200.gguf -c 32768 -fa 1
 GGML_CUDA_MMQ_PREC=q8 llama-server -m ./Mistral-NanoChonk-95B-A7B-GSQ-RCO-mix-d200.gguf -c 32768 -fa 1 --port 8080
 ```
 
-## FastAsFuck (`perf/mistral5-batched-decode` fork branch)
+## FastAsFuck (merged upstream in [`Cheblan/fastasfuck#111`](https://github.com/Cheblan/fastasfuck/pull/111))
 
-Branch: [`abliter8-ai/fastasfuck@perf/mistral5-batched-decode`](https://github.com/abliter8-ai/fastasfuck/tree/perf/mistral5-batched-decode) (upstream PR [`Cheblan/fastasfuck#111`](https://github.com/Cheblan/fastasfuck/pull/111); weights at [`abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf`](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf)).
+Build upstream [`Cheblan/fastasfuck`](https://github.com/Cheblan/fastasfuck) (`main`) directly — no fork needed. Weights: [`abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf`](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf) (fork archive: [`abliter8-ai/fastasfuck@perf/mistral5-batched-decode`](https://github.com/abliter8-ai/fastasfuck/tree/perf/mistral5-batched-decode)).
 
 - Adds multi-stream packed decoding for Mistral 5 (`16`-row decode budget, exact `0.0` max logit diff vs solo execution on both BF16 and Q8 KV).
 - Optional fair prefill scheduling patch included separately (`BUILD-ABLITER8.md` in the fork documents both variants and exact `cmake` commands).

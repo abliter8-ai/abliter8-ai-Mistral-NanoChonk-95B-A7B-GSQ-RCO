@@ -17,7 +17,7 @@
 <a href="https://huggingface.co/collections/abliter8-ai/abliter8-ai-nanochonk-95b-a7b-gsq-rco"><img src="https://img.shields.io/badge/Hugging_Face-Collection-FF093A?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Collection"></a>
 <a href="https://github.com/abliter8-ai/crucible-strix-halo/tree/abliter8/gsq-rco-v049"><img src="https://img.shields.io/badge/Fork-Crucible_Strix_Halo-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="Crucible Fork"></a>
 <a href="https://github.com/abliter8-ai/fastasfuck/tree/perf/mistral5-batched-decode"><img src="https://img.shields.io/badge/Fork-FastAsFuck-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="FastAsFuck Fork"></a>
-<a href="https://github.com/Cheblan/fastasfuck/pull/111"><img src="https://img.shields.io/badge/PR-FastAsFuck_%23111-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="FastAsFuck PR 111"></a>
+<a href="https://github.com/Cheblan/fastasfuck/pull/111"><img src="https://img.shields.io/badge/FastAsFuck_PR_%23111-Merged-FF093A?style=for-the-badge&logo=github&logoColor=white" alt="FastAsFuck PR 111 Merged"></a>
 ![Python](https://img.shields.io/badge/Python-3.11+-FF093A?style=for-the-badge&logo=python&logoColor=white)
 ![Target](https://img.shields.io/badge/Strix_Halo-gfx1151-FF093A?style=for-the-badge&labelColor=0D0D0D)
 ![Licence](https://img.shields.io/badge/Licence-MIT_scripts-FF093A?style=for-the-badge)
@@ -117,8 +117,8 @@ GGML_CUDA_MMQ_PREC=q8 llama-server \
 ### 2. Inspect our Strix Halo engine forks
 
 ```sh
-# FastAsFuck Mistral 5 batched-decode patch branch
-git clone -b perf/mistral5-batched-decode https://github.com/abliter8-ai/fastasfuck.git
+# FastAsFuck — merged upstream (PR #111), no fork required
+git clone https://github.com/Cheblan/fastasfuck.git
 
 # Crucible Strix Halo GSQ-RCO fork
 git clone -b abliter8/gsq-rco-v049 https://github.com/abliter8-ai/crucible-strix-halo.git
