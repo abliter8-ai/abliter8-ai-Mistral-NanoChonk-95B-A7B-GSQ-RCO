@@ -2,6 +2,8 @@
 
 All throughput figures are output tokens per second (`tok/s`). Concurrency tables report **aggregate** and **per-stream median** separately.
 
+> **Live Interactive Report:** **[NemoChonk-Nano-95B C4 vs Qwen3.8-Flash-Next HT43 on Strix Halo (`artifacts.abliter8.ai`)](https://artifacts.abliter8.ai/reports/nemochonk-c4-vs-qwen38-flash-next-strix-halo.html)** — full 20-cell concurrency matrix (`512–32K × C=1–16`), LiveCodeBench (`8/10` vs `9/10`, exact `4/5` Hard parity, `+6.3%` sustained `tok/s`), audited `tool-eval-bench` core (`30/30` tie at recommended `T=1.0`, `+20%` token efficiency), and literary prose (`4.1×` faster, `5.1×` fewer tokens).
+
 ## Portable `llama.cpp` GGUF (`Mistral-NanoChonk-95B-A7B-GSQ-RCO-mix-d200.gguf`)
 
 | Hardware | Backend | Result |
@@ -10,6 +12,57 @@ All throughput figures are output tokens per second (`tok/s`). Concurrency table
 | NVIDIA DGX Spark (GB10) | CUDA (`GGML_CUDA_MMQ_PREC=q8`) | `45.9` (C=1) · `103` (C=4) · `138` (C=8) |
 | Desktop RTX 5070 Ti + RAM spillover | CUDA | `35.0` (`tg128`) / `33.2` (`8K` server) |
 | Dual RTX 5070 Ti + 5060 Ti + spillover | CUDA | `38.5` (`tg128`) / `37.1` (`8K` server) |
+
+## Crucible `v0.50.0` Upgrade & Real-World Benchmarks (AMD Strix Halo `gfx1151`)
+
+Rebased fork branch: [`abliter8-ai/crucible-strix-halo@abliter8/gsq-rco-v050`](https://github.com/abliter8-ai/crucible-strix-halo/tree/abliter8/gsq-rco-v050) serving `C4` + calibrated Depth-5 MTP (`s125`) + per-request rank-3 OpenUncensored abliteration sidecar from one `59.9 GB` resident load (`66.0 GiB` free RAM at `16 × 131K`).
+
+### Matched `v0.49.0` vs `v0.50.0` uncached `llama-benchy` (`C=1`, `tg=128`, 2 runs/cell)
+
+| Prompt | `v0.49.0` Prefill | `v0.50.0` Prefill | Gain | `v0.49.0` Decode | `v0.50.0` Decode |
+|---:|---:|---:|---:|---:|---:|
+| `512` | `1,155.7` | **`1,186.5`** | **`+2.7%`** | `73.3` | `70.0` |
+| `2K` | `1,868.8` | **`1,919.5`** | **`+2.7%`** | `68.6` | **`71.5`** |
+| `8K` | `2,235.1` | **`2,359.9`** | **`+5.6%`** | `67.6` | `67.7` |
+| `32K` | `2,238.8` | **`2,315.7`** | **`+3.4%`** | `72.2` | `71.0` |
+
+### Realistic real-world checks (`v0.50.0`, recommended `T=1.0, top_p=1.0, min_p=0.005`)
+
+| Workload | Result | Notes |
+|---|---|---|
+| Python coding (`max_tokens=2048`) | **`75.4 tok/s`** | `0.21 s` TTFT · `77.6%` draft accept (`2.94 tok/round`) |
+| Structured JSON (`max_tokens=2048`) | **`77.4 tok/s`** | `0.23 s` TTFT · `77.6%` draft accept (`3.03 tok/round`, clean stop) |
+| Technical prose (`max_tokens=2048`) | **`73.1 tok/s`** | `0.19 s` TTFT · `74.4%` draft accept (`2.69 tok/round`) |
+| Math / logic (`max_tokens=2048`) | **`80.8 tok/s`** | `0.22 s` TTFT · `74.8%` draft accept (`2.79 tok/round`) |
+| `12K` multi-turn prefix reuse | **`0.20 s`** warm TTFT (**`26×`**) | Turn 1 cold `2,341 tok/s` (`5.27 s`) → Turn 2 `12,206/12,235` cached, `69.4 tok/s` decode |
+| `83K` long-context needle recall | **`1,871 tok/s`** PF · **`69.6 tok/s`** TG | `83,280` prompt tokens · `44.6 s` TTFT · **exact match PASS** |
+| Concurrent burst, `C=4` (`512` tok each) | **`122.0 agg / 36.1 per stream`** | Shared system prompt, distinct coding tasks · `1.07 s` median TTFT |
+| Concurrent burst, `C=8` (`512` tok each) | **`146.7 agg / 19.7 per stream`** | Shared system prompt, distinct coding tasks · `0.59 s` median TTFT |
+
+*Note: three of the four `2,048`-token single-stream tasks spent the full cap inside thinking tags — callers serving thinking routes should set `max_tokens` to at least `4K–8K`.*
+
+## Informational Comparison: Strix Halo (`Crucible v0.50.0`) vs NVIDIA DGX Spark
+
+Public DGX Spark (`GB10`, `sm_121`, `~273 GB/s` unified RAM) figures from [`davidkinnes/NemoChonk-Nano-95B-DGX-Spark`](https://github.com/davidkinnes/NemoChonk-Nano-95B-DGX-Spark) (`TensorFold NVFP4` and `vLLM`), shown beside our AMD Strix Halo (`~210 GB/s`) results:
+
+| Workload | DGX Spark (TensorFold NVFP4) | DGX Spark (vLLM) | Strix Halo (`Crucible v0.50.0` + C4) |
+|---|---:|---:|---:|
+| Sampled code (`T=1.0`) | `34.5–37.3` | `20.4` | **`75.4`** |
+| Sampled prose (`T=1.0`) | `34.3` | `13.6` | **`73.1`** |
+| Greedy code (`T=0`) | `40.2` | `23.6` | **`95.4–108.7`** |
+| 4-stream burst | `94.4` agg greedy / `85.2` sampled | `66.7–74.0` agg | **`122.0` agg / `36.1` per stream** (sampled) |
+| 6–8 stream burst | `117.5` agg (6 streams greedy) | — | **`146.7` agg / `19.7` per stream** (8 streams sampled) |
+| Cold prefill (`2K–32K`) | **`2,483–2,773`** | **`2,689–4,085`** | `1,920–2,360` |
+| Cold prefill (`64K–128K`) | **`2,428–2,600`** | — | `1,871` (`83K`, exact recall) |
+| Warm follow-up TTFT | `0.22–0.27 s` (`9.5K` cached) | `0.90 s` | **`0.20 s`** (`12.2K` cached) |
+| RAM used / free | `114 GiB` / `9 GiB` free (`6–8` × `1M`) | `108 GiB` / `13 GiB` free | **`59.9 GB` / `66.0 GiB` free** (`16` × `131K` knob; `1M` native) |
+
+Our calibrated Depth-5 MTP drafter remains active on sampled (`T=1.0`) and concurrent streams, lifting decode to `2×+` DGX Spark TensorFold despite `~23%` lower DRAM bandwidth. TensorFold's MTP-3 fires only on single-stream greedy requests. Blackwell's native FP4 Tensor Cores still lead cold prefill on large uncached prompts.
+
+## Upstream Engine Notes
+
+- **FastAsFuck `v2.0.0` / `v2.0.1`:** [`Cheblan/fastasfuck`](https://github.com/Cheblan/fastasfuck) merged our batched-decode work ([`PR #111`](https://github.com/Cheblan/fastasfuck/pull/111)) in `2.0.0`, and `2.0.1` added `min-p` defaults for Mistral 5 plus Leviathan speculative sampling for `top_k=0` (`+13.4%`, `65.5 → 74.25 tok/s` upstream) and shortlist cutoff guarding (`PR #123`).
+- **Crucible `v0.50.0` + `PR #177`:** [`jaedync/crucible-strix-halo`](https://github.com/jaedync/crucible-strix-halo) released `v0.50.0` with unified paged KV pools, multi-turn prefix caching (`PR #173`), decode-path sysfs probe removal, and windowed prompt indexing. Our Apache-2.0 generic BF16 MTP loader is open at [`PR #177`](https://github.com/jaedync/crucible-strix-halo/pull/177).
 
 ## Crucible `v0.49.0` Fork on AMD Strix Halo (`gfx1151`)
 

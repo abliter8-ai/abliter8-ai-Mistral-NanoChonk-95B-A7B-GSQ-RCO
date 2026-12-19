@@ -16,18 +16,19 @@ llama-server -m ./Mistral-NanoChonk-95B-A7B-GSQ-RCO-mix-d200.gguf -c 32768 -fa 1
 GGML_CUDA_MMQ_PREC=q8 llama-server -m ./Mistral-NanoChonk-95B-A7B-GSQ-RCO-mix-d200.gguf -c 32768 -fa 1 --port 8080
 ```
 
-## FastAsFuck (merged upstream in [`Cheblan/fastasfuck#111`](https://github.com/Cheblan/fastasfuck/pull/111))
+## FastAsFuck (`v2.0.0` / `v2.0.1+`, merged upstream in [`Cheblan/fastasfuck#111`](https://github.com/Cheblan/fastasfuck/pull/111))
 
-Build upstream [`Cheblan/fastasfuck`](https://github.com/Cheblan/fastasfuck) (`main`) directly — no fork needed. Weights: [`abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf`](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf) (fork archive: [`abliter8-ai/fastasfuck@perf/mistral5-batched-decode`](https://github.com/abliter8-ai/fastasfuck/tree/perf/mistral5-batched-decode)).
+Build upstream [`Cheblan/fastasfuck`](https://github.com/Cheblan/fastasfuck) (`main`) directly — no fork needed. Weights: [`abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf`](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf) (fork synced to upstream `main` on `abliter8/gsq-rco`).
 
-- Adds multi-stream packed decoding for Mistral 5 (`16`-row decode budget, exact `0.0` max logit diff vs solo execution on both BF16 and Q8 KV).
-- Optional fair prefill scheduling patch included separately (`BUILD-ABLITER8.md` in the fork documents both variants and exact `cmake` commands).
+- Includes multi-stream packed decoding for Mistral 5 (`16`-row decode budget, exact `0.0` max logit diff vs solo execution on both BF16 and Q8 KV) merged in `2.0.0`.
+- `2.0.1` adds `min-p` with Mistral 5 defaults (`temperature=0.6`, `top_p=1.0`, `top_k=0`, `min_p=0.005`) and Leviathan speculative sampling for `top_k=0` (`+13.4%` decode uplift upstream), followed by the Q4 preview shortlist guard (`PR #123`).
 
-## Crucible Strix Halo (`abliter8/gsq-rco-v049` fork branch)
+## Crucible Strix Halo (`abliter8/gsq-rco-v050` fork branch)
 
-Branch: [`abliter8-ai/crucible-strix-halo@abliter8/gsq-rco-v049`](https://github.com/abliter8-ai/crucible-strix-halo/tree/abliter8/gsq-rco-v049) (based on `v0.49.0`; overlays & calibrated Depth-5 drafters at [`abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-cruc`](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-cruc)).
+Branch: [`abliter8-ai/crucible-strix-halo@abliter8/gsq-rco-v050`](https://github.com/abliter8-ai/crucible-strix-halo/tree/abliter8/gsq-rco-v050) (rebased onto `v0.50.0`; prior `v0.49.0` branch retained at `abliter8/gsq-rco-v049`). Overlays and calibrated Depth-5 drafters: [`abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-cruc`](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-cruc). Live benchmark report: [`artifacts.abliter8.ai`](https://artifacts.abliter8.ai/reports/nemochonk-c4-vs-qwen38-flash-next-strix-halo.html).
 
-- Adds GSQ-RCO overlay loading (`IP575_GSQ_DIR`, `IP575_HOT_DIR`, `IP575_DRAFT_OVERLAY`), static per-expert low-bit hot-dispatch (`+13.54%`, lossless), rollout capture hooks, and Cheblan's upstream prefix-caching fix ([`jaedync/crucible-strix-halo#173`](https://github.com/jaedync/crucible-strix-halo/pull/173)).
+- Adds GSQ-RCO overlay loading (`IP575_GSQ_DIR`, `IP575_HOT_DIR`, `IP575_DRAFT_OVERLAY`), static per-expert low-bit hot-dispatch (`+13.54%`, lossless), and rollout capture hooks. Upstream `v0.50.0` now includes the multi-turn prefix-caching fix ([`jaedync/crucible-strix-halo#173`](https://github.com/jaedync/crucible-strix-halo/pull/173)), decode-path sysfs probe removal, and windowed prompt indexing.
+- Stock-weight generic BF16 MTP overlay loading is submitted upstream as Apache-2.0 [`jaedync/crucible-strix-halo#177`](https://github.com/jaedync/crucible-strix-halo/pull/177).
 - **Important:** For serving on Strix Halo, use **`C4` (`overlays/c4` + `c4-mtp-d5-s125.safetensors` at `1.25×`)** — it wins on both speed and quality. `Wave 4` (`overlays/w4-full` + `w4-mtp-d5-s135.safetensors` at `1.35×`) is experimental (research only; slightly slower than `C4` due to sub-4-bit dequant cost). Scaling only `mtp_norm.weight` preserves predictions and router biases identically while preventing early `PlanTree2` pruning.
 
 ## Depth-5 MTP Drafter Training (`scripts/mtp_train_v2.py`)

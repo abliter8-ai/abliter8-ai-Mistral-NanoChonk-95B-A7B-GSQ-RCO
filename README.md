@@ -15,9 +15,11 @@
 <br/>
 
 <a href="https://huggingface.co/collections/abliter8-ai/abliter8-ai-nanochonk-95b-a7b-gsq-rco"><img src="https://img.shields.io/badge/Hugging_Face-Collection-FF093A?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Collection"></a>
-<a href="https://github.com/abliter8-ai/crucible-strix-halo/tree/abliter8/gsq-rco-v049"><img src="https://img.shields.io/badge/Fork-Crucible_Strix_Halo-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="Crucible Fork"></a>
-<a href="https://github.com/abliter8-ai/fastasfuck/tree/perf/mistral5-batched-decode"><img src="https://img.shields.io/badge/Fork-FastAsFuck-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="FastAsFuck Fork"></a>
-<a href="https://github.com/Cheblan/fastasfuck/pull/111"><img src="https://img.shields.io/badge/FastAsFuck_PR_%23111-Merged-FF093A?style=for-the-badge&logo=github&logoColor=white" alt="FastAsFuck PR 111 Merged"></a>
+<a href="https://artifacts.abliter8.ai/reports/nemochonk-c4-vs-qwen38-flash-next-strix-halo.html"><img src="https://img.shields.io/badge/Live_Report-Benchmarks_%26_Analysis-FF093A?style=for-the-badge&labelColor=0D0D0D" alt="Live Benchmark Report"></a>
+<a href="https://github.com/abliter8-ai/crucible-strix-halo/tree/abliter8/gsq-rco-v050"><img src="https://img.shields.io/badge/Fork-Crucible_v0.50.0-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="Crucible Fork v0.50.0"></a>
+<a href="https://github.com/jaedync/crucible-strix-halo/pull/177"><img src="https://img.shields.io/badge/Crucible_PR_%23177-Open-FF093A?style=for-the-badge&logo=github&logoColor=white" alt="Crucible PR 177 Open"></a>
+<a href="https://github.com/Cheblan/fastasfuck"><img src="https://img.shields.io/badge/FastAsFuck_v2.0.1+-Upstream-FF093A?style=for-the-badge&logo=github&logoColor=white" alt="FastAsFuck v2.0.1+ Upstream"></a>
+<a href="https://github.com/Cheblan/fastasfuck/pull/111"><img src="https://img.shields.io/badge/FastAsFuck_PR_%23111-Merged-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="FastAsFuck PR 111 Merged"></a>
 ![Python](https://img.shields.io/badge/Python-3.11+-FF093A?style=for-the-badge&logo=python&logoColor=white)
 ![Target](https://img.shields.io/badge/Strix_Halo-gfx1151-FF093A?style=for-the-badge&labelColor=0D0D0D)
 ![Licence](https://img.shields.io/badge/Licence-MIT_scripts-FF093A?style=for-the-badge)
@@ -35,6 +37,8 @@ The goal is not aggressive compression to shrink a frontier model onto a tiny ca
 
 > [!TIP]
 > Download weights from the **[NanoChonk 95B-A7B GSQ-RCO Collection](https://huggingface.co/collections/abliter8-ai/abliter8-ai-nanochonk-95b-a7b-gsq-rco)**: **[Portable GGUF + MTP drafter](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO)** · **[Crucible Strix Halo overlays](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-cruc)** · **[FastAsFuck packed build](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf)**.
+>
+> Read the **[Live Interactive Benchmark Report (`artifacts.abliter8.ai`)](https://artifacts.abliter8.ai/reports/nemochonk-c4-vs-qwen38-flash-next-strix-halo.html)** — full 20-cell concurrency matrix, LiveCodeBench, audited tool-calling, and literary prose comparing NemoChonk-Nano-95B `C4` against Qwen3.8-Flash-Next `HT43` on twin 128 GB AMD Strix Halo nodes.
 
 <a name="what-it-does"></a>
 ## <img src="https://get.abliter8.ai/doc-assets/features-whatitdoes.png" alt="What it does" height="58">
@@ -94,11 +98,29 @@ All figures below are output tokens per second (`tok/s`). Multi-stream rows repo
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/nvidia-cuda.png" width="18"> DGX Spark · CUDA | `llama.cpp` · portable GGUF (`GGML_CUDA_MMQ_PREC=q8`) | `45.9` (C=1) · `103` (C=4) · `138` (C=8) | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/nvidia-cuda.png" width="18"> Desktop RTX 5070 Ti + RAM spillover | `llama.cpp` · portable GGUF | `35.0` / `33.2` | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/nvidia-cuda.png" width="18"> Dual RTX 5070 Ti + 5060 Ti + spillover | `llama.cpp` · portable GGUF | `38.5` / `37.1` | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
-| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.49.0` · `C4` + calibrated Depth-5 (`1.25×`, **recommended**) | **`100.07`** 59p · **`108.74`** `orig_prose` · `162.02` C=8 all-decode (`61.60 / 13.11` 8K window, `r3b`) | ![](https://img.shields.io/badge/recommended-FF093A?style=flat-square) |
+| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.50.0` · `C4` + calibrated Depth-5 (`1.25×`, **recommended**) | **`73.1–80.8`** real-world `T=1.0` · **`122.0 / 36.1`** C=4 · **`146.7 / 19.7`** C=8 · **`2,360`** 8K prefill · **`0.20 s`** 12K cached · **`83K`** needle PASS (`69.6`) · `100.07` 59p / `108.74` `orig_prose` (`v0.49.0`) | ![](https://img.shields.io/badge/recommended-FF093A?style=flat-square) |
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.49.0` · `Wave 4` + calibrated Depth-5 (`1.35×`, **experimental**) | `97.52` 59p (`+14.5%` vs unopt `85.17`) · `156.92` C=8 all-decode (`58.19 / 12.48` 8K window, `r3b`) | ![](https://img.shields.io/badge/experimental-666?style=flat-square) |
-| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | FastAsFuck `perf/mistral5-batched-decode` · Depth-5 `.faf` | **`75.60`** 59p · **`142.12 / 19.52`** C=8 short (`154.11` overlap) · `52.40 / 15.23` C=8 cold 8K (`r3d`) | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
+| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | FastAsFuck `v2.0.1+` upstream (`PR #111` merged) · Depth-5 `.faf` | **`75.60`** 59p · **`142.12 / 19.52`** C=8 short (`154.11` overlap) · `52.40 / 15.23` C=8 cold 8K (`r3d`) · upstream `2.0.1` adds `+13.4%` Leviathan `min-p` fix | ![](https://img.shields.io/badge/upstream-FF093A?style=flat-square) |
 
-Full breakdowns live in **[benchmarks/README.md](benchmarks/README.md)**.
+### Informational Comparison: Strix Halo (`Crucible v0.50.0`) vs NVIDIA DGX Spark
+
+Public DGX Spark (`GB10`, `~273 GB/s` unified memory, Blackwell `sm_121`) reference figures come from [`davidkinnes/NemoChonk-Nano-95B-DGX-Spark`](https://github.com/davidkinnes/NemoChonk-Nano-95B-DGX-Spark) (`TensorFold NVFP4` and `vLLM`), compared alongside our live AMD Strix Halo (`~210 GB/s`, `Crucible v0.50.0` + `C4` + calibrated Depth-5 MTP) measurements:
+
+| Workload | DGX Spark (TensorFold NVFP4) | DGX Spark (vLLM) | Strix Halo (`Crucible v0.50.0` + C4) |
+|---|---:|---:|---:|
+| Sampled code (`T=1.0`) | `34.5–37.3` | `20.4` | **`75.4`** |
+| Sampled prose (`T=1.0`) | `34.3` | `13.6` | **`73.1`** |
+| Greedy code (`T=0`) | `40.2` | `23.6` | **`95.4–108.7`** |
+| 4-stream burst | `94.4` agg greedy / `85.2` sampled | `66.7–74.0` agg | **`122.0` agg / `36.1` per stream** (sampled) |
+| 6–8 stream burst | `117.5` agg (6 streams greedy) | — | **`146.7` agg / `19.7` per stream** (8 streams sampled) |
+| Cold prefill (`2K–32K`) | **`2,483–2,773`** | **`2,689–4,085`** | `1,920–2,360` |
+| Cold prefill (`64K–128K`) | **`2,428–2,600`** | — | `1,871` (`83K`, exact needle recall) |
+| Warm follow-up TTFT | `0.22–0.27 s` (`9.5K` cached) | `0.90 s` | **`0.20 s`** (`12.2K` cached) |
+| RAM used / free | `114 GiB` / `9 GiB` free (`6–8` × `1M`) | `108 GiB` / `13 GiB` free | **`59.9 GB` / `66.0 GiB` free** (`16` × `131K` knob; `1M` native) |
+
+Our calibrated Depth-5 drafter stays active on sampled (`T=1.0`) and concurrent requests (`74–78%` acceptance, `2.7–3.0 tok/round`), whereas TensorFold's MTP-3 currently fires only on single-stream greedy requests. Blackwell's native FP4 Tensor Cores still lead cold prefill on large uncached prompts.
+
+Full breakdowns live in **[benchmarks/README.md](benchmarks/README.md)** and the **[live interactive report](https://artifacts.abliter8.ai/reports/nemochonk-c4-vs-qwen38-flash-next-strix-halo.html)**.
 
 <a name="how-to-start"></a>
 ## <img src="https://get.abliter8.ai/doc-assets/quickstart.png" alt="How to start" height="58">
@@ -114,14 +136,17 @@ GGML_CUDA_MMQ_PREC=q8 llama-server \
   -c 32768 -fa 1 --port 8080
 ```
 
-### 2. Inspect our Strix Halo engine forks
+### 2. Upstream engine status and Strix Halo forks
+
+- **FastAsFuck (`v2.0.0` / `v2.0.1+`):** All our multi-stream batched-decode work ([`PR #111`](https://github.com/Cheblan/fastasfuck/pull/111)) is merged upstream, and `2.0.1` adds `min-p` defaults for Mistral 5 plus Leviathan speculative sampling for `top_k=0` (`+13.4%`). **No fork required.** Our fork (`abliter8/gsq-rco`) is synced to upstream `main` solely for README links.
+- **Crucible (`v0.50.0` + `PR #177`):** Upstream `v0.50.0` includes unified paged KV pools, multi-turn prefix caching (`PR #173`), decode-path sysfs probe removal, and windowed prompt indexing. Our Apache-2.0 generic BF16 MTP draft-overlay loader is open as [`jaedync/crucible-strix-halo#177`](https://github.com/jaedync/crucible-strix-halo/pull/177) (Round 2 fixes pushed). Our `abliter8/gsq-rco-v050` fork remains needed for the **C4 GSQ-RCO dense overlay** and experimental `Wave 4` low-bit hot-expert kernels.
 
 ```sh
-# FastAsFuck — merged upstream (PR #111), no fork required
+# FastAsFuck — merged upstream (v2.0.1+, PR #111), no fork required
 git clone https://github.com/Cheblan/fastasfuck.git
 
-# Crucible Strix Halo GSQ-RCO fork
-git clone -b abliter8/gsq-rco-v049 https://github.com/abliter8-ai/crucible-strix-halo.git
+# Crucible Strix Halo GSQ-RCO fork (rebased onto v0.50.0)
+git clone -b abliter8/gsq-rco-v050 https://github.com/abliter8-ai/crucible-strix-halo.git
 ```
 
 ### 3. Train a Crucible-matched Depth-5 MTP drafter
