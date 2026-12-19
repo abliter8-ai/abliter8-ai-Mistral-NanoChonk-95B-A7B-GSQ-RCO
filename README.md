@@ -14,9 +14,10 @@
 
 <br/>
 
-<a href="https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO"><img src="https://img.shields.io/badge/Hugging_Face-Weights-FF093A?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Weights"></a>
-<a href="https://github.com/abliter8-ai/crucible-strix-halo"><img src="https://img.shields.io/badge/Fork-Crucible_Strix_Halo-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="Crucible Fork"></a>
-<a href="https://github.com/abliter8-ai/fastasfuck"><img src="https://img.shields.io/badge/Fork-FastAsFuck-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="FastAsFuck Fork"></a>
+<a href="https://huggingface.co/collections/abliter8-ai/abliter8-ai-nanochonk-95b-a7b-gsq-rco"><img src="https://img.shields.io/badge/Hugging_Face-Collection-FF093A?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Collection"></a>
+<a href="https://github.com/abliter8-ai/crucible-strix-halo/tree/abliter8/gsq-rco-v049"><img src="https://img.shields.io/badge/Fork-Crucible_Strix_Halo-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="Crucible Fork"></a>
+<a href="https://github.com/abliter8-ai/fastasfuck/tree/perf/mistral5-batched-decode"><img src="https://img.shields.io/badge/Fork-FastAsFuck-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="FastAsFuck Fork"></a>
+<a href="https://github.com/Cheblan/fastasfuck/pull/111"><img src="https://img.shields.io/badge/PR-FastAsFuck_%23111-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="FastAsFuck PR 111"></a>
 ![Python](https://img.shields.io/badge/Python-3.11+-FF093A?style=for-the-badge&logo=python&logoColor=white)
 ![Target](https://img.shields.io/badge/Strix_Halo-gfx1151-FF093A?style=for-the-badge&labelColor=0D0D0D)
 ![Licence](https://img.shields.io/badge/Licence-MIT_scripts-FF093A?style=for-the-badge)
@@ -33,7 +34,7 @@
 The goal is not aggressive compression to shrink a frontier model onto a tiny card. It is reducing **bytes read per generated token** on memory-bandwidth-bound devices such as AMD Strix Halo (`gfx1151`), DGX Spark, and desktop GPUs with RAM spillover, while keeping the routed `MXFP4` experts untouched in the portable build. As a side benefit, the published `51.66 GB` GGUF also leaves a little more headroom for 64 GB unified-memory systems than larger dense builds.
 
 > [!TIP]
-> Looking for the downloadable weights? Start at **[abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO)** on Hugging Face.
+> Download weights from the **[NanoChonk 95B-A7B GSQ-RCO Collection](https://huggingface.co/collections/abliter8-ai/abliter8-ai-nanochonk-95b-a7b-gsq-rco)**: **[Portable GGUF + MTP drafter](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO)** · **[Crucible Strix Halo overlays](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-cruc)** · **[FastAsFuck packed build](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf)**.
 
 <a name="what-it-does"></a>
 ## <img src="https://get.abliter8.ai/doc-assets/features-whatitdoes.png" alt="What it does" height="58">
@@ -89,13 +90,13 @@ All figures below are output tokens per second (`tok/s`). Multi-stream rows repo
 
 | Platform | Engine / Build | Measured Performance | Status |
 |---|---|---|---|
-| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-vulkan.png" width="18"> AMD Strix Halo · Vulkan | `llama.cpp` · portable GGUF (`51.66 GB`) | `47.6` (pp512) / `52.7` (tg128) | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
+| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-vulkan.png" width="18"> AMD Strix Halo · Vulkan | `llama.cpp` · portable GGUF (`51.66 GB`) | `47.6` (plain) / `52.7` (MTP-1) | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/nvidia-cuda.png" width="18"> DGX Spark · CUDA | `llama.cpp` · portable GGUF (`GGML_CUDA_MMQ_PREC=q8`) | `45.9` (C=1) · `103` (C=4) · `138` (C=8) | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/nvidia-cuda.png" width="18"> Desktop RTX 5070 Ti + RAM spillover | `llama.cpp` · portable GGUF | `35.0` / `33.2` | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/nvidia-cuda.png" width="18"> Dual RTX 5070 Ti + 5060 Ti + spillover | `llama.cpp` · portable GGUF | `38.5` / `37.1` | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
-| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.49.0` · `C4` + `r3b` (pre-Depth-5) | `108.7` (`orig_prose`) · `162.0` C=8 all-decode (`61.6 / 13.1` full 8K window) | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
-| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | FastAsFuck `perf/mistral5-batched-decode` | `141.8 / 19.6` C=8 short (`153.4` overlap) · `52.4 / 15.2` C=8 cold 8K fair | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
-| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.49.0` · Depth-5 MTP & Wave 4 kernel fix | Training and kernel tuning active | ![](https://img.shields.io/badge/in_progress-666?style=flat-square) |
+| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.49.0` · `C4` + calibrated Depth-5 (`1.25×`) | **`100.07`** 59p · **`108.74`** `orig_prose` · `162.02` C=8 all-decode (`61.60 / 13.11` 8K window, `r3b`) | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
+| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.49.0` · `W4-opt` + calibrated Depth-5 (`1.35×`) | **`97.52`** 59p (`+14.5%` vs unopt `85.17`) · `156.92` C=8 all-decode (`58.19 / 12.48` 8K window, `r3b`) | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
+| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | FastAsFuck `perf/mistral5-batched-decode` · Depth-5 `.faf` | **`75.60`** 59p · **`142.12 / 19.52`** C=8 short (`154.11` overlap) · `52.40 / 15.23` C=8 cold 8K (`r3d`) | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
 
 Full breakdowns live in **[benchmarks/README.md](benchmarks/README.md)**.
 
