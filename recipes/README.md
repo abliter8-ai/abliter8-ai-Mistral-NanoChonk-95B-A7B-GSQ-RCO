@@ -1,0 +1,49 @@
+# Recipes
+
+Reproducible build, conversion, and serving recipes for `Mistral-NanoChonk-95B-A7B-GSQ-RCO`.
+
+## Portable `llama.cpp` GGUF
+
+File: `Mistral-NanoChonk-95B-A7B-GSQ-RCO-mix-d200.gguf` (`51,661,810,784` bytes / `48.11 GiB`).
+
+Tensor distribution: `598 F32`, `174 Q8_0`, `132 Q3_K`, `71 Q4_0`, `56 MXFP4`, `17 Q5_0`.
+
+```sh
+# Linux / AMD Strix Halo (Vulkan)
+llama-server -m ./Mistral-NanoChonk-95B-A7B-GSQ-RCO-mix-d200.gguf -c 32768 -fa 1 --port 8080
+
+# NVIDIA Blackwell (CUDA) — set GGML_CUDA_MMQ_PREC=q8 for accurate MMQ accumulation
+GGML_CUDA_MMQ_PREC=q8 llama-server -m ./Mistral-NanoChonk-95B-A7B-GSQ-RCO-mix-d200.gguf -c 32768 -fa 1 --port 8080
+```
+
+## FastAsFuck (`perf/mistral5-batched-decode` fork branch)
+
+Branch: [`abliter8-ai/fastasfuck@perf/mistral5-batched-decode`](https://github.com/abliter8-ai/fastasfuck/tree/perf/mistral5-batched-decode) (based on `12f365fb59add339fc897aec22cdb7c0b19692a3`).
+
+- Adds multi-stream packed decoding for Mistral 5 (`16`-row decode budget, exact `0.0` max logit diff vs solo execution on both BF16 and Q8 KV).
+- Optional fair prefill scheduling patch included separately (`BUILD-ABLITER8.md` in the fork documents both variants and exact `cmake` commands).
+
+## Crucible Strix Halo (`abliter8/gsq-rco-v049` fork branch)
+
+Branch: [`abliter8-ai/crucible-strix-halo@abliter8/gsq-rco-v049`](https://github.com/abliter8-ai/crucible-strix-halo/tree/abliter8/gsq-rco-v049) (based on `v0.49.0`).
+
+- Adds GSQ-RCO overlay loading (`IP575_GSQ_DIR`, `IP575_HOT_DIR`, `IP575_DRAFT_OVERLAY`) and rollout capture hooks for Depth-5 MTP drafter training.
+- Depth-5 trained drafter overlays and Wave 4 low-bit kernel timing updates will be added here once verified live.
+
+## Depth-5 MTP Drafter Training (`scripts/mtp_train_v2.py`)
+
+Exact Crucible `v0.49.0` `Q4/G32` and `Q8/G64` fake-quantisation with chunked, gradient-checkpointed full-vocabulary (`262,144`) top-K=64 distillation:
+
+```sh
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python3 scripts/mtp_train_v2.py \
+  --data ./rollout-data \
+  --out ./out-d5 \
+  --fq crucible --depths 5 --dw crucible \
+  --vocab full --topk 64 \
+  --h-noise 0.02 --rollout-prob 0.35 --top2-weight 0.25 \
+  --train-router-bias --save-router-bias \
+  --epochs 5 --batch 4 --lr 4e-5 \
+  --sets "" --gen train --gen-hold-mod 10
+```
+
+Add `--init ./r3b-overlay.safetensors` to warm-start from an existing overlay.
