@@ -17,10 +17,10 @@ All throughput figures are output tokens per second (`tok/s`). Concurrency table
 
 | Tier & Drafter | tok/s | tok/pass | ms/pass | Host GB/token | Parity / Notes |
 |---|---:|---:|---:|---:|---|
-| **`C4` + `c4-mtp-d5-s125` (1.25× norm)** | **`100.07`** | **`2.831`** | `28.29` | **`1.898`** | **`472/472` exact match** (beat `r3b` on every depth: `0, 3, 4, 5, 5+lookup`) |
+| **`C4` + `c4-mtp-d5-s125` (1.25× norm, recommended)** | **`100.07`** | **`2.831`** | `28.29` | **`1.898`** | **`472/472` exact match** (fastest and highest quality; beat `r3b` on every depth) |
 | `C4` + `r3b` (prior best) | `99.99` | `2.811` | `28.11` | `1.900` | Reference |
 | `C4` + `c4-mtp-d5-raw` (1.00×) | `98.89` | `2.632` | `26.62` | `1.929` | Pruned by `PlanTree2` before norm scaling |
-| **`W4-opt` + `w4-mtp-d5-s135` (1.35× norm)** | **`97.52`** | **`2.859`** | `29.32` | — | **`59/59` exact SHA parity**, `+0.85%` vs `r3b`, **`+14.5%` vs unopt** |
+| `W4-opt` + `w4-mtp-d5-s135` (1.35×, experimental) | `97.52` | `2.859` | `29.32` | — | Research only; `59/59` exact SHA parity, `+14.5%` vs unopt, still behind `C4` |
 | `W4-opt` + `r3b` | `96.69` | — | `28.66` | — | **`+13.54%` vs unopt**, faster on `59/59` prompts (`15,104/15,104` SHA-identical) |
 | `W4` (unoptimised) + `r3b` | `85.17` | — | `32.54` | — | Before static per-expert dispatch fix |
 

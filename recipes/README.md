@@ -28,7 +28,7 @@ Branch: [`abliter8-ai/fastasfuck@perf/mistral5-batched-decode`](https://github.c
 Branch: [`abliter8-ai/crucible-strix-halo@abliter8/gsq-rco-v049`](https://github.com/abliter8-ai/crucible-strix-halo/tree/abliter8/gsq-rco-v049) (based on `v0.49.0`; overlays & calibrated Depth-5 drafters at [`abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-cruc`](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-cruc)).
 
 - Adds GSQ-RCO overlay loading (`IP575_GSQ_DIR`, `IP575_HOT_DIR`, `IP575_DRAFT_OVERLAY`), static per-expert low-bit hot-dispatch (`+13.54%`, lossless), rollout capture hooks, and Cheblan's upstream prefix-caching fix ([`jaedync/crucible-strix-halo#173`](https://github.com/jaedync/crucible-strix-halo/pull/173)).
-- **Important:** When running our soft-target-trained Depth-5 drafters under Crucible's `PlanTree2`, use the calibrated `mtp_norm.weight` overlays (`c4-mtp-d5-s125.safetensors` at `1.25×` for `C4`, `w4-mtp-d5-s135.safetensors` at `1.35×` for `Wave 4`). Scaling only the output norm preserves predictions and router biases identically while preventing early pruning.
+- **Important:** For serving on Strix Halo, use **`C4` (`overlays/c4` + `c4-mtp-d5-s125.safetensors` at `1.25×`)** — it wins on both speed and quality. `Wave 4` (`overlays/w4-full` + `w4-mtp-d5-s135.safetensors` at `1.35×`) is experimental (research only; slightly slower than `C4` due to sub-4-bit dequant cost). Scaling only `mtp_norm.weight` preserves predictions and router biases identically while preventing early `PlanTree2` pruning.
 
 ## Depth-5 MTP Drafter Training (`scripts/mtp_train_v2.py`)
 

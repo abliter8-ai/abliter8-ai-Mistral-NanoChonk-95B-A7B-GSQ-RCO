@@ -81,7 +81,7 @@ flowchart LR
     D & F --> G([ Verified Engine Packs ])
 ```
 
-The portable build leaves all routed `MXFP4` experts intact and compresses the dense body (`132 Q3_K`, `71 Q4_0`, `17 Q5_0`, `174 Q8_0`, `598 F32`, `56 MXFP4`). The Strix Halo engine overlays test both a quality tier (`C4`, native routed experts) and a faster hybrid tier (adding low-bit `Q3`/`Q2` hot experts), paired with a Crucible-matched Depth-5 speculative drafter trained directly against each target's own hidden states.
+The portable build leaves all routed `MXFP4` experts intact and compresses the dense body (`132 Q3_K`, `71 Q4_0`, `17 Q5_0`, `174 Q8_0`, `598 F32`, `56 MXFP4`). For Strix Halo serving, **`C4` (native routed experts + calibrated Depth-5 drafter) is the recommended winner** — faster and higher quality than every alternative we tested. We also publish an experimental `Wave 4` 3-bit/2-bit hot-expert overlay for kernel/quant research (slower than `C4` on Strix Halo due to remaining sub-4-bit dequant cost).
 
 <a name="where-it-works"></a>
 ## <img src="https://get.abliter8.ai/doc-assets/compatible-architecture.png" alt="Where it works" height="58">
@@ -94,8 +94,8 @@ All figures below are output tokens per second (`tok/s`). Multi-stream rows repo
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/nvidia-cuda.png" width="18"> DGX Spark · CUDA | `llama.cpp` · portable GGUF (`GGML_CUDA_MMQ_PREC=q8`) | `45.9` (C=1) · `103` (C=4) · `138` (C=8) | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/nvidia-cuda.png" width="18"> Desktop RTX 5070 Ti + RAM spillover | `llama.cpp` · portable GGUF | `35.0` / `33.2` | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/nvidia-cuda.png" width="18"> Dual RTX 5070 Ti + 5060 Ti + spillover | `llama.cpp` · portable GGUF | `38.5` / `37.1` | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
-| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.49.0` · `C4` + calibrated Depth-5 (`1.25×`) | **`100.07`** 59p · **`108.74`** `orig_prose` · `162.02` C=8 all-decode (`61.60 / 13.11` 8K window, `r3b`) | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
-| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.49.0` · `W4-opt` + calibrated Depth-5 (`1.35×`) | **`97.52`** 59p (`+14.5%` vs unopt `85.17`) · `156.92` C=8 all-decode (`58.19 / 12.48` 8K window, `r3b`) | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
+| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.49.0` · `C4` + calibrated Depth-5 (`1.25×`, **recommended**) | **`100.07`** 59p · **`108.74`** `orig_prose` · `162.02` C=8 all-decode (`61.60 / 13.11` 8K window, `r3b`) | ![](https://img.shields.io/badge/recommended-FF093A?style=flat-square) |
+| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.49.0` · `Wave 4` + calibrated Depth-5 (`1.35×`, **experimental**) | `97.52` 59p (`+14.5%` vs unopt `85.17`) · `156.92` C=8 all-decode (`58.19 / 12.48` 8K window, `r3b`) | ![](https://img.shields.io/badge/experimental-666?style=flat-square) |
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | FastAsFuck `perf/mistral5-batched-decode` · Depth-5 `.faf` | **`75.60`** 59p · **`142.12 / 19.52`** C=8 short (`154.11` overlap) · `52.40 / 15.23` C=8 cold 8K (`r3d`) | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
 
 Full breakdowns live in **[benchmarks/README.md](benchmarks/README.md)**.
