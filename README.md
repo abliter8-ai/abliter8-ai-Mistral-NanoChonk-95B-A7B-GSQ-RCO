@@ -17,9 +17,9 @@
 <a href="https://huggingface.co/collections/abliter8-ai/abliter8-ai-nanochonk-95b-a7b-gsq-rco"><img src="https://img.shields.io/badge/Hugging_Face-Collection-FF093A?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Collection"></a>
 <a href="https://artifacts.abliter8.ai/reports/nemochonk-c4-vs-qwen38-flash-next-strix-halo.html"><img src="https://img.shields.io/badge/Live_Report-Benchmarks_%26_Analysis-FF093A?style=for-the-badge&labelColor=0D0D0D" alt="Live Benchmark Report"></a>
 <a href="https://github.com/abliter8-ai/crucible-strix-halo/tree/abliter8/gsq-rco-v050"><img src="https://img.shields.io/badge/Fork-Crucible_v0.50.0-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="Crucible Fork v0.50.0"></a>
-<a href="https://github.com/jaedync/crucible-strix-halo/pull/177"><img src="https://img.shields.io/badge/Crucible_PR_%23177-Open-FF093A?style=for-the-badge&logo=github&logoColor=white" alt="Crucible PR 177 Open"></a>
-<a href="https://github.com/Cheblan/fastasfuck"><img src="https://img.shields.io/badge/FastAsFuck_v2.0.1+-Upstream-FF093A?style=for-the-badge&logo=github&logoColor=white" alt="FastAsFuck v2.0.1+ Upstream"></a>
-<a href="https://github.com/Cheblan/fastasfuck/pull/111"><img src="https://img.shields.io/badge/FastAsFuck_PR_%23111-Merged-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="FastAsFuck PR 111 Merged"></a>
+<a href="https://github.com/jaedync/crucible-strix-halo/pull/177"><img src="https://img.shields.io/badge/Crucible_PR_%23177-Merged-FF093A?style=for-the-badge&logo=github&logoColor=white" alt="Crucible PR 177 Merged"></a>
+<a href="https://github.com/Cheblan/faf"><img src="https://img.shields.io/badge/faf_v2.1.0+-Upstream-FF093A?style=for-the-badge&logo=github&logoColor=white" alt="faf v2.1.0+ Upstream"></a>
+<a href="https://github.com/Cheblan/fastasfuck/pull/111"><img src="https://img.shields.io/badge/faf_PR_%23111-Merged-0D0D0D?style=for-the-badge&logo=github&logoColor=white" alt="faf PR 111 Merged"></a>
 ![Python](https://img.shields.io/badge/Python-3.11+-FF093A?style=for-the-badge&logo=python&logoColor=white)
 ![Target](https://img.shields.io/badge/Strix_Halo-gfx1151-FF093A?style=for-the-badge&labelColor=0D0D0D)
 ![Licence](https://img.shields.io/badge/Licence-MIT_scripts-FF093A?style=for-the-badge)
@@ -100,7 +100,7 @@ All figures below are output tokens per second (`tok/s`). Multi-stream rows repo
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/nvidia-cuda.png" width="18"> Dual RTX 5070 Ti + 5060 Ti + spillover | `llama.cpp` · portable GGUF | `38.5` / `37.1` | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.50.0` · `C4` + calibrated Depth-5 (`1.25×`, **recommended**) | **`73.1–80.8`** real-world `T=1.0` · **`122.0 / 36.1`** C=4 · **`146.7 / 19.7`** C=8 · **`2,360`** 8K prefill · **`0.20 s`** 12K cached · **`83K`** needle PASS (`69.6`) · `100.07` 59p / `108.74` `orig_prose` (`v0.49.0`) | ![](https://img.shields.io/badge/recommended-FF093A?style=flat-square) |
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.49.0` · `Wave 4` + calibrated Depth-5 (`1.35×`, **experimental**) | `97.52` 59p (`+14.5%` vs unopt `85.17`) · `156.92` C=8 all-decode (`58.19 / 12.48` 8K window, `r3b`) | ![](https://img.shields.io/badge/experimental-666?style=flat-square) |
-| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | FastAsFuck `v2.0.1+` upstream (`PR #111` merged) · Cheblan `speedy_ht4` + our Depth-5 MTP `.faf` | **`75.60`** 59p · **`142.12 / 19.52`** C=8 short (`154.11` overlap) · `52.40 / 15.23` C=8 cold 8K (`r3d`) · upstream `2.0.1` adds `+13.4%` Leviathan `min-p` fix | ![](https://img.shields.io/badge/upstream-FF093A?style=flat-square) |
+| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Upstream `faf` `v2.1.0+` (formerly `fastasfuck`, `PR #111` merged) · Cheblan `speedy_ht4` + our Depth-5 MTP `.faf` | **`75.60`** 59p · **`142.12 / 19.52`** C=8 short (`154.11` overlap) · `52.40 / 15.23` C=8 cold 8K (`r3d`) · `2.1.0` adds `+9.1%–13.3%` Mistral 5 prefill (4K–128K) | ![](https://img.shields.io/badge/upstream-FF093A?style=flat-square) |
 
 ### Informational Comparison: Strix Halo (`Crucible v0.50.0`) vs NVIDIA DGX Spark
 
@@ -138,14 +138,17 @@ GGML_CUDA_MMQ_PREC=q8 llama-server \
 
 ### 2. Upstream engine status and Strix Halo forks
 
-- **FastAsFuck (`v2.0.0` / `v2.0.1+`):** All our multi-stream batched-decode work ([`PR #111`](https://github.com/Cheblan/fastasfuck/pull/111)) is merged upstream, and `2.0.1` adds `min-p` defaults for Mistral 5 plus Leviathan speculative sampling for `top_k=0` (`+13.4%`). **No fork required.** Our fork (`abliter8/gsq-rco`) is synced to upstream `main` solely for README links.
-- **Crucible (`v0.50.0` + `PR #177`):** Upstream `v0.50.0` includes unified paged KV pools, multi-turn prefix caching (`PR #173`), decode-path sysfs probe removal, and windowed prompt indexing. Our Apache-2.0 generic BF16 MTP draft-overlay loader is open as [`jaedync/crucible-strix-halo#177`](https://github.com/jaedync/crucible-strix-halo/pull/177) (Round 2 fixes pushed). Our `abliter8/gsq-rco-v050` fork remains needed for the **C4 GSQ-RCO dense overlay** and experimental `Wave 4` low-bit hot-expert kernels.
+- **`faf` (`v2.1.0+`, formerly `fastasfuck`):** All our multi-stream batched-decode work ([`PR #111`](https://github.com/Cheblan/fastasfuck/pull/111)) is merged upstream. As of `2.1.0`, Cheblan renamed the repo to **[`Cheblan/faf`](https://github.com/Cheblan/faf)** (`faf-server`, `faf-webui`, `ghcr.io/cheblan/faf:2.1.0`) and shipped a **+9.1% to +13.3% Mistral 5 Nano prefill speedup (4K–128K)**, WebUI improvements, and explicit `ngram-in-ram`. **Track upstream directly — no fork required.**
+- **Crucible (`v0.51.2+` — `PR #177` merged!):** Our Apache-2.0 generic BF16 MTP draft-overlay loader ([`jaedync/crucible-strix-halo#177`](https://github.com/jaedync/crucible-strix-halo/pull/177), `--draft-overlay` / `--draft-overlay-sha256`) is **merged upstream** and available in **`v0.51.2+`** alongside routed thinking MTP speculation and cold KV prefix retention. Track upstream directly for stock weights + our calibrated `s125` MTP drafter. Our `abliter8/gsq-rco-v050` fork is needed **only** for the **C4 GSQ-RCO dense overlay** and experimental `Wave 4` low-bit hot-expert kernels.
 
 ```sh
-# FastAsFuck — merged upstream (v2.0.1+, PR #111), no fork required
-git clone https://github.com/Cheblan/fastasfuck.git
+# faf (formerly fastasfuck) — track upstream directly (v2.1.0+, PR #111 merged)
+git clone https://github.com/Cheblan/faf.git
 
-# Crucible Strix Halo GSQ-RCO fork (rebased onto v0.50.0)
+# Crucible — track upstream directly for stock weights + --draft-overlay (v0.51.2+, PR #177 merged)
+git clone https://github.com/jaedync/crucible-strix-halo.git
+
+# Crucible GSQ-RCO fork — only needed for C4 dense overlay or experimental Wave 4 experts
 git clone -b abliter8/gsq-rco-v050 https://github.com/abliter8-ai/crucible-strix-halo.git
 ```
 
@@ -186,7 +189,7 @@ See **[recipes/README.md](recipes/README.md)** for full build and serving parame
 
 - **Mistral AI** and the Nemotron Coalition for `NemoChonk-Nano-95B-A7B-Preview`.
 - **ISTA-DASLab** for GSQ ([arXiv:2604.18556](https://arxiv.org/abs/2604.18556)) and RCO ([arXiv:2605.00649](https://arxiv.org/abs/2605.00649)).
-- **[jaedync/crucible-strix-halo](https://github.com/jaedync/crucible-strix-halo)** and **[Cheblan/fastasfuck](https://github.com/Cheblan/fastasfuck)** for high-throughput Strix Halo (`gfx1151`) inference engines, and Cheblan's **[`weights_speedy_ht4.faf`](https://huggingface.co/Cheblan/NemoChonk-Nano-95B-A7B-Preview-faf)** pack used as the untouched 913-tensor base in our `.faf` release.
+- **[jaedync/crucible-strix-halo](https://github.com/jaedync/crucible-strix-halo)** and **[Cheblan/faf](https://github.com/Cheblan/faf)** (formerly `Cheblan/fastasfuck`) for high-throughput Strix Halo (`gfx1151`) inference engines, and Cheblan's **[`weights_speedy_ht4.faf`](https://huggingface.co/Cheblan/NemoChonk-Nano-95B-A7B-Preview-faf)** pack used as the untouched 913-tensor base in our `.faf` release.
 - **ggml-org / `llama.cpp`** for portable Vulkan and CUDA execution.
 
 ---
