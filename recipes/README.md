@@ -18,7 +18,7 @@ GGML_CUDA_MMQ_PREC=q8 llama-server -m ./Mistral-NanoChonk-95B-A7B-GSQ-RCO-mix-d2
 
 ## FastAsFuck (`v2.0.0` / `v2.0.1+`, merged upstream in [`Cheblan/fastasfuck#111`](https://github.com/Cheblan/fastasfuck/pull/111))
 
-Build upstream [`Cheblan/fastasfuck`](https://github.com/Cheblan/fastasfuck) (`main`) directly — no fork needed. Weights: [`abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf`](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf) (fork synced to upstream `main` on `abliter8/gsq-rco`).
+Build upstream [`Cheblan/fastasfuck`](https://github.com/Cheblan/fastasfuck) (`main`) directly — no fork needed. Weights: [`abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf`](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf) — Cheblan's upstream [`weights_speedy_ht4.faf`](https://huggingface.co/Cheblan/NemoChonk-Nano-95B-A7B-Preview-faf) base pack untouched (all 913 base tensors verbatim), with our Depth-5 `c4-d5-r3b` MTP drafter merged into the 15 packed MTP tensors (fork synced to upstream `main` on `abliter8/gsq-rco`).
 
 - Includes multi-stream packed decoding for Mistral 5 (`16`-row decode budget, exact `0.0` max logit diff vs solo execution on both BF16 and Q8 KV) merged in `2.0.0`.
 - `2.0.1` adds `min-p` with Mistral 5 defaults (`temperature=0.6`, `top_p=1.0`, `top_k=0`, `min_p=0.005`) and Leviathan speculative sampling for `top_k=0` (`+13.4%` decode uplift upstream), followed by the Q4 preview shortlist guard (`PR #123`).

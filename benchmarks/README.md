@@ -105,6 +105,8 @@ Our calibrated Depth-5 MTP drafter remains active on sampled (`T=1.0`) and concu
 
 ## FastAsFuck `perf/mistral5-batched-decode` on AMD Strix Halo (`gfx1151`)
 
+*Pack provenance: our `.faf` release preserves all 913 base model tensors of Cheblan's upstream [`weights_speedy_ht4.faf`](https://huggingface.co/Cheblan/NemoChonk-Nano-95B-A7B-Preview-faf) untouched and swaps only the 15 packed MTP drafter tensors (`c4-d5-r3b`).*
+
 ### Matched 59-Prompt Server Panel (MTP depth 2, `T=0`, `0` errors / active evictions)
 
 | Drafter | Aggregate tok/s | Per-stream median | Full 256 | Tool calls | Decode tokens | Repeat flags |

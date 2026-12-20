@@ -36,7 +36,7 @@
 The goal is not aggressive compression to shrink a frontier model onto a tiny card. It is reducing **bytes read per generated token** on memory-bandwidth-bound devices such as AMD Strix Halo (`gfx1151`), DGX Spark, and desktop GPUs with RAM spillover, while keeping the routed `MXFP4` experts untouched in the portable build. As a side benefit, the published `51.66 GB` GGUF also leaves a little more headroom for 64 GB unified-memory systems than larger dense builds.
 
 > [!TIP]
-> Download weights from the **[NanoChonk 95B-A7B GSQ-RCO Collection](https://huggingface.co/collections/abliter8-ai/abliter8-ai-nanochonk-95b-a7b-gsq-rco)**: **[Portable GGUF + MTP drafter](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO)** · **[Crucible Strix Halo overlays](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-cruc)** · **[FastAsFuck packed build](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf)**.
+> Download weights from the **[NanoChonk 95B-A7B GSQ-RCO Collection](https://huggingface.co/collections/abliter8-ai/abliter8-ai-nanochonk-95b-a7b-gsq-rco)**: **[Portable GGUF + MTP drafter](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO)** · **[Crucible Strix Halo overlays](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-cruc)** · **[FastAsFuck Depth-5 MTP on Cheblan `speedy_ht4`](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf)**.
 >
 > Read the **[Live Interactive Benchmark Report (`artifacts.abliter8.ai`)](https://artifacts.abliter8.ai/reports/nemochonk-c4-vs-qwen38-flash-next-strix-halo.html)** — full 20-cell concurrency matrix, LiveCodeBench, audited tool-calling, and literary prose comparing NemoChonk-Nano-95B `C4` against Qwen3.8-Flash-Next `HT43` on twin 128 GB AMD Strix Halo nodes.
 
@@ -100,7 +100,7 @@ All figures below are output tokens per second (`tok/s`). Multi-stream rows repo
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/nvidia-cuda.png" width="18"> Dual RTX 5070 Ti + 5060 Ti + spillover | `llama.cpp` · portable GGUF | `38.5` / `37.1` | ![](https://img.shields.io/badge/verified-FF093A?style=flat-square) |
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.50.0` · `C4` + calibrated Depth-5 (`1.25×`, **recommended**) | **`73.1–80.8`** real-world `T=1.0` · **`122.0 / 36.1`** C=4 · **`146.7 / 19.7`** C=8 · **`2,360`** 8K prefill · **`0.20 s`** 12K cached · **`83K`** needle PASS (`69.6`) · `100.07` 59p / `108.74` `orig_prose` (`v0.49.0`) | ![](https://img.shields.io/badge/recommended-FF093A?style=flat-square) |
 | <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | Crucible `v0.49.0` · `Wave 4` + calibrated Depth-5 (`1.35×`, **experimental**) | `97.52` 59p (`+14.5%` vs unopt `85.17`) · `156.92` C=8 all-decode (`58.19 / 12.48` 8K window, `r3b`) | ![](https://img.shields.io/badge/experimental-666?style=flat-square) |
-| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | FastAsFuck `v2.0.1+` upstream (`PR #111` merged) · Depth-5 `.faf` | **`75.60`** 59p · **`142.12 / 19.52`** C=8 short (`154.11` overlap) · `52.40 / 15.23` C=8 cold 8K (`r3d`) · upstream `2.0.1` adds `+13.4%` Leviathan `min-p` fix | ![](https://img.shields.io/badge/upstream-FF093A?style=flat-square) |
+| <img src="https://get.abliter8.ai/doc-assets/other_icons/amd-ryzen.png" width="18"> AMD Strix Halo · ROCm | FastAsFuck `v2.0.1+` upstream (`PR #111` merged) · Cheblan `speedy_ht4` + our Depth-5 MTP `.faf` | **`75.60`** 59p · **`142.12 / 19.52`** C=8 short (`154.11` overlap) · `52.40 / 15.23` C=8 cold 8K (`r3d`) · upstream `2.0.1` adds `+13.4%` Leviathan `min-p` fix | ![](https://img.shields.io/badge/upstream-FF093A?style=flat-square) |
 
 ### Informational Comparison: Strix Halo (`Crucible v0.50.0`) vs NVIDIA DGX Spark
 
@@ -186,7 +186,7 @@ See **[recipes/README.md](recipes/README.md)** for full build and serving parame
 
 - **Mistral AI** and the Nemotron Coalition for `NemoChonk-Nano-95B-A7B-Preview`.
 - **ISTA-DASLab** for GSQ ([arXiv:2604.18556](https://arxiv.org/abs/2604.18556)) and RCO ([arXiv:2605.00649](https://arxiv.org/abs/2605.00649)).
-- **[jaedync/crucible-strix-halo](https://github.com/jaedync/crucible-strix-halo)** and **[Cheblan/fastasfuck](https://github.com/Cheblan/fastasfuck)** for high-throughput Strix Halo (`gfx1151`) inference engines.
+- **[jaedync/crucible-strix-halo](https://github.com/jaedync/crucible-strix-halo)** and **[Cheblan/fastasfuck](https://github.com/Cheblan/fastasfuck)** for high-throughput Strix Halo (`gfx1151`) inference engines, and Cheblan's **[`weights_speedy_ht4.faf`](https://huggingface.co/Cheblan/NemoChonk-Nano-95B-A7B-Preview-faf)** pack used as the untouched 913-tensor base in our `.faf` release.
 - **ggml-org / `llama.cpp`** for portable Vulkan and CUDA execution.
 
 ---
