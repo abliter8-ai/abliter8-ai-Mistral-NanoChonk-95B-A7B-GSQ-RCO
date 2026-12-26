@@ -1,6 +1,6 @@
 **Agents** · Read [AGENTS.md](./AGENTS.md) before setup. [Project data](./docs/abliter8/repo.json)
 
-![GSQ-RCO builds of NemoChonk Nano 95B read fewer bytes for each token. The featured engine on AMD Strix Halo is Crucible. The portable file also runs on llama.cpp.](./docs/abliter8/hero.png)
+![GSQ-RCO builds of NemoChonk Nano 95B read fewer bytes for each token. The files run on llama.cpp, Crucible and faf. Ten of 512 experts are selected for each token in one specialist layer. The positions are illustrative.](./docs/abliter8/hero.png)
 
 # NemoChonk Nano GSQ-RCO
 

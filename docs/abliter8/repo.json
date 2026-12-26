@@ -9,11 +9,12 @@
   "hero": {
     "display": "GSQ-RCO",
     "subtitle": "Fewer bytes read per token",
-    "platform": "AMD Strix Halo  /  Crucible",
+    "platform": "llama.cpp  /  Crucible  /  faf",
     "provider_icon": "model.mistral",
-    "platform_icon": "platform.amd",
-    "badge": "engine.crucible",
-    "alt": "GSQ-RCO builds of NemoChonk Nano 95B read fewer bytes for each token. The featured engine on AMD Strix Halo is Crucible. The portable file also runs on llama.cpp."
+    "expert_count": 512,
+    "experts_per_token": 10,
+    "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO/blob/4d7e90965d12fcc95d14d98da0c796872d56fc5c/scripts/mtp_train_v2.py#L27",
+    "alt": "GSQ-RCO builds of NemoChonk Nano 95B read fewer bytes for each token. The files run on llama.cpp, Crucible and faf. Ten of 512 experts are selected for each token in one specialist layer. The positions are illustrative."
   },
   "purpose": "Run **NemoChonk Nano 95B** faster on machines where memory speed sets the pace: AMD Strix Halo, DGX Spark and desktop GPUs that spill into system RAM. GSQ-RCO compresses the dense layers of the model so that each generated token reads fewer bytes, and it leaves the routed experts as published. This repository holds the scripts, recipes and measurements behind the released files.",
   "limitations": "The portable file is 48.11 GiB. The project ran it on 128 GB unified-memory machines and on desktop GPUs with spillover into system RAM. The fastest path needs an AMD Strix Halo and the project Crucible fork. The calibration data and the draft head are mostly English and code, so other languages were not benchmarked. The base model is a Preview release.",
@@ -235,22 +236,10 @@
       "sha256": "723363f90af33cdf1d07322d082a66f4e2595d1f26edc75b935e9084bc351ea3"
     },
     {
-      "id": "platform.amd",
-      "label": "AMD",
-      "url": "https://get.abliter8.ai/doc-assets/other_icons/amd.png",
-      "sha256": "d7d862c417b94dcb1c19bc15de1c233b241710a2fcb40e516282c9bcda32882a"
-    },
-    {
       "id": "model.mistral",
       "label": "Mistral",
       "url": "https://get.abliter8.ai/doc-assets/other_icons/mistral.png",
       "sha256": "08168d8c61688cbd999b7553deba0c382096301ea0f36ef2797c3cd889b049d8"
-    },
-    {
-      "id": "engine.crucible",
-      "label": "Crucible",
-      "url": "https://artifacts.abliter8.ai/a8-github/crucible.png",
-      "sha256": "734d6fbb0a1b8c2434baac5d0bd86265c1cb5d5b284210747239ad7a2ce64353"
     }
   ]
 }
