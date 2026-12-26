@@ -1,0 +1,256 @@
+{
+  "version": 2,
+  "repo": "abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO",
+  "revision": "4d7e90965d12fcc95d14d98da0c796872d56fc5c",
+  "reviewed_on": "2026-12-26",
+  "title": "NemoChonk Nano GSQ-RCO",
+  "type": "quantisation scripts, recipes and benchmarks",
+  "description": "Scripts, recipes and benchmarks for GSQ-RCO builds of NemoChonk Nano 95B, made to read fewer bytes for each generated token.",
+  "hero": {
+    "display": "GSQ-RCO",
+    "subtitle": "Fewer bytes read per token",
+    "platform": "AMD Strix Halo  /  Crucible",
+    "provider_icon": "model.mistral",
+    "platform_icon": "platform.amd",
+    "badge": "engine.crucible",
+    "alt": "GSQ-RCO builds of NemoChonk Nano 95B read fewer bytes for each token. The featured engine on AMD Strix Halo is Crucible. The portable file also runs on llama.cpp."
+  },
+  "purpose": "Run **NemoChonk Nano 95B** faster on machines where memory speed sets the pace: AMD Strix Halo, DGX Spark and desktop GPUs that spill into system RAM. GSQ-RCO compresses the dense layers of the model so that each generated token reads fewer bytes, and it leaves the routed experts as published. This repository holds the scripts, recipes and measurements behind the released files.",
+  "limitations": "The portable file is 48.11 GiB. The project ran it on 128 GB unified-memory machines and on desktop GPUs with spillover into system RAM. The fastest path needs an AMD Strix Halo and the project Crucible fork. The calibration data and the draft head are mostly English and code, so other languages were not benchmarked. The base model is a Preview release.",
+  "support": [
+    {
+      "system": "AMD Strix Halo (128 GB) · Vulkan · llama.cpp · portable GGUF",
+      "status": "Measured by the project: 47.6 tok/s plain, 52.7 with MTP-1",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO/blob/4d7e90965d12fcc95d14d98da0c796872d56fc5c/benchmarks/README.md#L7-L14"
+    },
+    {
+      "system": "DGX Spark (GB10) · CUDA · llama.cpp with GGML_CUDA_MMQ_PREC=q8",
+      "status": "Measured by the project: 45.9 tok/s at 1 stream, 103 at 4, 138 at 8",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO/blob/4d7e90965d12fcc95d14d98da0c796872d56fc5c/benchmarks/README.md#L7-L14"
+    },
+    {
+      "system": "Desktop RTX 5070 Ti with RAM spillover · llama.cpp",
+      "status": "Measured by the project: 35.0 tok/s (tg128), 33.2 (8K server)",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO/blob/4d7e90965d12fcc95d14d98da0c796872d56fc5c/benchmarks/README.md#L7-L14"
+    },
+    {
+      "system": "Dual RTX 5070 Ti + 5060 Ti with spillover · llama.cpp",
+      "status": "Measured by the project: 38.5 tok/s (tg128), 37.1 (8K server)",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO/blob/4d7e90965d12fcc95d14d98da0c796872d56fc5c/benchmarks/README.md#L7-L14"
+    },
+    {
+      "system": "AMD Strix Halo · ROCm · Crucible v0.50.0 fork · C4 + Depth-5 drafter",
+      "status": "Recommended. Measured by the project",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO/blob/4d7e90965d12fcc95d14d98da0c796872d56fc5c/benchmarks/README.md#L16-L42"
+    },
+    {
+      "system": "AMD Strix Halo · ROCm · Crucible v0.49.0 fork · Wave 4",
+      "status": "Experimental. Slower than C4",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO/blob/4d7e90965d12fcc95d14d98da0c796872d56fc5c/benchmarks/README.md#L67-L90"
+    },
+    {
+      "system": "AMD Strix Halo · ROCm · upstream faf v2.1.0 or later",
+      "status": "Upstream. Measured by the project",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO/blob/4d7e90965d12fcc95d14d98da0c796872d56fc5c/benchmarks/README.md#L106-L137"
+    },
+    {
+      "system": "Languages other than English",
+      "status": "Not benchmarked",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO/blob/4d7e90965d12fcc95d14d98da0c796872d56fc5c/README.md#L176-L178"
+    }
+  ],
+  "checks": [
+    {
+      "requires": "You need a `llama.cpp` build with `llama-server` that supports this model, and 48.11 GiB of disk. Download `Mistral-NanoChonk-95B-A7B-GSQ-RCO-mix-d200.gguf` (51,661,810,784 bytes) from [Hugging Face](https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO). On NVIDIA Blackwell GPUs, put `GGML_CUDA_MMQ_PREC=q8` before the command so that the quantised matrix products accumulate accurately. The repository does not record the `llama.cpp` version it used.",
+      "command": "llama-server \\\n  -m ./Mistral-NanoChonk-95B-A7B-GSQ-RCO-mix-d200.gguf \\\n  -c 32768 -fa 1 --port 8080",
+      "expected": "The server loads the file and answers on port 8080. On a 128 GB AMD Strix Halo with Vulkan the project measured 47.6 tok/s without drafts.",
+      "status": "Not run for this review. The command is the one in the project recipes. The file name and size were checked on Hugging Face on 2026-12-26.",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO/blob/4d7e90965d12fcc95d14d98da0c796872d56fc5c/recipes/README.md#L5-L17"
+    }
+  ],
+  "charts": {
+    "decode": {
+      "type": "bars",
+      "title": "Decode on Strix Halo",
+      "caption": "AMD Strix Halo 128 GB · Crucible v0.50.0 fork · C4 + Depth-5 drafter · T=1.0",
+      "alt": "One request at a time wrote 73.1 to 80.8 tokens per second on four kinds of task: 75.4 for Python, 77.4 for JSON, 73.1 for technical prose and 80.8 for maths and logic.",
+      "method": "One request at a time on a 128 GB AMD Strix Halo with the project Crucible v0.50.0 fork, the C4 overlay and the calibrated Depth-5 drafter. Sampling used temperature 1.0, top_p 1.0 and min_p 0.005, with max_tokens 2,048. The source gives one figure for each task and no spread.",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO/blob/4d7e90965d12fcc95d14d98da0c796872d56fc5c/benchmarks/README.md#L29-L42",
+      "source_label": "Real-world checks",
+      "takeaway": "With sampling on, single requests wrote 73 to 81 tokens per second and the first token arrived in about 0.2 s. These are decode rates. Prompt reading is measured separately.",
+      "unit": "tokens per second",
+      "places": 1,
+      "better": "higher",
+      "row_title": "Task",
+      "series": [
+        {
+          "key": "tok_s",
+          "label": "Decode"
+        }
+      ],
+      "columns": [
+        {
+          "key": "ttft",
+          "label": "First token"
+        },
+        {
+          "key": "accept",
+          "label": "Drafts accepted"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Python coding",
+          "short": "Python coding",
+          "hint": "77.6 % of drafts accepted",
+          "tok_s": 75.4,
+          "ttft": "0.21 s",
+          "accept": "77.6 %",
+          "tokens_per_round": 2.94
+        },
+        {
+          "label": "Structured JSON",
+          "short": "Structured JSON",
+          "hint": "77.6 % of drafts accepted",
+          "tok_s": 77.4,
+          "ttft": "0.23 s",
+          "accept": "77.6 %",
+          "tokens_per_round": 3.03
+        },
+        {
+          "label": "Technical prose",
+          "short": "Technical prose",
+          "hint": "74.4 % of drafts accepted",
+          "tok_s": 73.1,
+          "ttft": "0.19 s",
+          "accept": "74.4 %",
+          "tokens_per_round": 2.69
+        },
+        {
+          "label": "Maths and logic",
+          "short": "Maths and logic",
+          "hint": "74.8 % of drafts accepted",
+          "tok_s": 80.8,
+          "ttft": "0.22 s",
+          "accept": "74.8 %",
+          "tokens_per_round": 2.79
+        }
+      ]
+    },
+    "load": {
+      "type": "scaling",
+      "title": "Throughput under load",
+      "caption": "AMD Strix Halo · faf · 24 short prompts · 512 output tokens",
+      "alt": "With one request the two builds match at about 72 tokens per second in total. With 8 requests the batched-decode build reaches 141.78 and the earlier upstream build stays at 65.79.",
+      "method": "Total output tokens per second across all streams on an AMD Strix Halo with the faf engine: 24 short prompts, 512 output tokens each, no errors, loops or active evictions. The red series is the project batched-decode branch with the r3d drafter. The other series is upstream before that work. The work is now merged upstream.",
+      "source": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO/blob/4d7e90965d12fcc95d14d98da0c796872d56fc5c/benchmarks/README.md#L117-L126",
+      "source_label": "Short-prompt decode scaling",
+      "takeaway": "Before the change, more requests did not raise the total. With batched decode the total rises to 141.78 tokens per second at 8 requests. Each request is then slower than a single one: 19.63 tokens per second per stream.",
+      "labels": [
+        "Batched decode",
+        "Upstream before"
+      ],
+      "places": 2,
+      "rows": [
+        {
+          "concurrency": 1,
+          "focus": 71.9,
+          "reference": 71.89,
+          "focus_per_stream": 70.94,
+          "reference_per_stream": 70.79
+        },
+        {
+          "concurrency": 2,
+          "focus": 95.49,
+          "reference": 57.38,
+          "focus_per_stream": 52.61,
+          "reference_per_stream": 40.46
+        },
+        {
+          "concurrency": 4,
+          "focus": 122.39,
+          "reference": 69.27,
+          "focus_per_stream": 33.6,
+          "reference_per_stream": 18.21
+        },
+        {
+          "concurrency": 8,
+          "focus": 141.78,
+          "reference": 65.79,
+          "focus_per_stream": 19.63,
+          "reference_per_stream": 8.66
+        }
+      ]
+    }
+  },
+  "files": {
+    "portable_gguf": {
+      "name": "Mistral-NanoChonk-95B-A7B-GSQ-RCO-mix-d200.gguf",
+      "bytes": 51661810784,
+      "gib": 48.11,
+      "tensors": "598 F32, 174 Q8_0, 132 Q3_K, 71 Q4_0, 56 MXFP4, 17 Q5_0",
+      "repository": "https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO"
+    },
+    "crucible_overlays": "https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-cruc",
+    "faf_pack": "https://huggingface.co/abliter8-ai/Mistral-NanoChonk-95B-A7B-GSQ-RCO-faf"
+  },
+  "upstream": {
+    "faf": {
+      "repository": "https://github.com/Cheblan/faf",
+      "pull_request": "https://github.com/Cheblan/faf-archive/pull/111",
+      "state": "merged 2026-12-19",
+      "checked_on": "2026-12-26"
+    },
+    "crucible": {
+      "repository": "https://github.com/jaedync/crucible-strix-halo",
+      "pull_request": "https://github.com/jaedync/crucible-strix-halo/pull/177",
+      "state": "merged 2026-12-20",
+      "checked_on": "2026-12-26"
+    },
+    "crucible_fork_branch": "https://github.com/abliter8-ai/crucible-strix-halo/tree/abliter8/gsq-rco-v050"
+  },
+  "protocol": {
+    "status": "Reported by the project. Figures are transcribed from benchmarks/README.md at the reviewed revision. No hardware run was made for this review.",
+    "comparison_note": "The DGX Spark columns in the README are public figures from davidkinnes/NemoChonk-Nano-95B-DGX-Spark and were not measured by this project."
+  },
+  "licence": "MIT for the scripts, recipes and documents. Weights follow the Mistral 5 Ecosystem Open-Weight Licence. Engine forks follow their upstream licences.",
+  "revision_url": "https://github.com/abliter8-ai/abliter8-ai-Mistral-NanoChonk-95B-A7B-GSQ-RCO/tree/4d7e90965d12fcc95d14d98da0c796872d56fc5c",
+  "assets_used": [
+    {
+      "id": "brand.wordmark",
+      "label": "abliter8 wordmark",
+      "url": "https://artifacts.abliter8.ai/assets/brand/logo-mark-red.png",
+      "sha256": "dd7c0ec2e9eec30e8b734c358a84d4604dcb39a8a75f5458803ba7743d1265da"
+    },
+    {
+      "id": "brand.bitcount",
+      "label": "Bitcount Grid Single",
+      "url": "https://artifacts.abliter8.ai/assets/fonts/BitcountGridSingle.ttf",
+      "sha256": "34b019141e782d148ae1b71efc6966a27c5af9ad2a5d27f1e3e3de45cfc1b25a"
+    },
+    {
+      "id": "brand.github-sharing-card",
+      "label": "GitHub social template",
+      "url": "https://artifacts.abliter8.ai/a8-github/github-sharing-card.png",
+      "sha256": "723363f90af33cdf1d07322d082a66f4e2595d1f26edc75b935e9084bc351ea3"
+    },
+    {
+      "id": "platform.amd",
+      "label": "AMD",
+      "url": "https://get.abliter8.ai/doc-assets/other_icons/amd.png",
+      "sha256": "d7d862c417b94dcb1c19bc15de1c233b241710a2fcb40e516282c9bcda32882a"
+    },
+    {
+      "id": "model.mistral",
+      "label": "Mistral",
+      "url": "https://get.abliter8.ai/doc-assets/other_icons/mistral.png",
+      "sha256": "08168d8c61688cbd999b7553deba0c382096301ea0f36ef2797c3cd889b049d8"
+    },
+    {
+      "id": "engine.crucible",
+      "label": "Crucible",
+      "url": "https://artifacts.abliter8.ai/a8-github/crucible.png",
+      "sha256": "734d6fbb0a1b8c2434baac5d0bd86265c1cb5d5b284210747239ad7a2ce64353"
+    }
+  ]
+}
